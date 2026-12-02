@@ -12,9 +12,9 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 8.9
-      - run: unzip -q proyecto-android-ingels.zip
-      - run: cd ingels && gradle assembleDebug --no-daemon
+      - run: unzip -q "*.zip" -d proj
+      - run: cd "$(dirname "$(find proj -name settings.gradle.kts | head -1)")" && gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
           name: ingels-apk
-          path: ingels/app/build/outputs/apk/debug/app-debug.apk
+          path: proj/**/app-debug.apk
